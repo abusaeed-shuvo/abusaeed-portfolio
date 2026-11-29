@@ -1,0 +1,8 @@
+/bin/bash: line 8: [cat > /home/abusaeed/Documents/GitHub/abusaeed-portfolio/package.json << 'EOF'
+{
+  name: nextjs_tailwind_shadcn_ts,
+  version: 0.2.1,
+  private: true,
+  packageManager: pnpm@11.25.0,
+  scripts: {
+    dev: next: No such file or directory

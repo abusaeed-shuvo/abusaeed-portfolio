@@ -1,0 +1,1 @@
+/bin/bash: line 1: [node --input-type=module -e 'import fs from fs; let d = JSON.parse(fs.readFileSync(/home/abusaeed/Documents/GitHub/abusaeed-portfolio/package.json, utf8)); d.name = nextjs_tailwind_shadcn_ts; d.version = 0.2.1; d.scripts = { dev: next: No such file or directory

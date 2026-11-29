@@ -97,24 +97,18 @@ src/
 
 ### Prerequisites
 
-- Node.js 18+ (or Bun)
-- A package manager (npm / pnpm / bun)
+- Node.js 18+
+- [pnpm](https://pnpm.io) (the package manager for this project)
 
 ### Install
 
 ```bash
-bun install
-# or
 pnpm install
-# or
-npm install
 ```
 
 ### Develop
 
 ```bash
-bun run dev
-# or
 pnpm dev
 ```
 
@@ -123,14 +117,15 @@ The site runs on `http://localhost:3000`.
 ### Build
 
 ```bash
-bun run build
-bun run start
+pnpm build
+pnpm start
 ```
 
-### Lint
+### Lint & Type-check
 
 ```bash
-bun run lint
+pnpm lint
+pnpm typecheck
 ```
 
 ---

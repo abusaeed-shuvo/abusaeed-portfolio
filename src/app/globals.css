@@ -4,10 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   Design tokens
-   Dark-first. Palette is pure neutral with a hint of cool —
-   aligned with Linear / Vercel / Anthropic.
-   No blue/indigo accents — accent is white-with-zinc-tint.
+   Design tokens — colorful, dark-first.
+
+   Base: deep navy-charcoal with a hint of violet.
+   Accents: violet (primary), electric blue, cyan, coral, pink.
+   The palette is used through gradients and section-specific
+   accents — never as one flat wall of color.
    ============================================================ */
 
 @theme inline {
@@ -48,108 +50,209 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
+  /* Brand accents — usable as `text-violet`, `bg-cyan`, etc. */
+  --color-violet: var(--violet);
+  --color-blue: var(--blue);
+  --color-cyan: var(--cyan);
+  --color-coral: var(--coral);
+  --color-pink: var(--pink);
+  --color-lime: var(--lime);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-blob: blob 14s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-gradient-x: gradient-x 6s ease infinite;
+  --animate-blink: blink 1.1s step-end infinite;
 }
 
-/* Default (light) theme — soft, not pure white. */
-:root {
-  --radius: 0.625rem;
+/* Dark theme — the default. */
+:root,
+.dark {
+  --radius: 0.75rem;
 
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.18 0 0);
+  --background: oklch(0.145 0.025 280);
+  --foreground: oklch(0.96 0.005 280);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0 0);
+  --card: oklch(0.185 0.03 280);
+  --card-foreground: oklch(0.96 0.005 280);
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
+  --popover: oklch(0.185 0.03 280);
+  --popover-foreground: oklch(0.96 0.005 280);
 
-  --primary: oklch(0.205 0 0);
+  /* Primary = violet gradient anchor. */
+  --primary: oklch(0.65 0.21 295);
   --primary-foreground: oklch(0.985 0 0);
 
-  --secondary: oklch(0.965 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.235 0.035 280);
+  --secondary-foreground: oklch(0.96 0.005 280);
 
-  --muted: oklch(0.965 0 0);
-  --muted-foreground: oklch(0.52 0 0);
+  --muted: oklch(0.235 0.03 280);
+  --muted-foreground: oklch(0.72 0.02 280);
 
-  --accent: oklch(0.965 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-
-  --destructive: oklch(0.577 0.245 27.325);
-
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.4 0 0);
-
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-/* Dark theme — the default for this portfolio. */
-.dark {
-  --background: oklch(0.13 0.002 280);
-  --foreground: oklch(0.96 0 0);
-
-  --card: oklch(0.165 0.002 280);
-  --card-foreground: oklch(0.96 0 0);
-
-  --popover: oklch(0.165 0.002 280);
-  --popover-foreground: oklch(0.96 0 0);
-
-  /* Primary in dark = soft white, so primary buttons read as "highlighted surface". */
-  --primary: oklch(0.96 0 0);
-  --primary-foreground: oklch(0.18 0 0);
-
-  --secondary: oklch(0.21 0.002 280);
-  --secondary-foreground: oklch(0.96 0 0);
-
-  --muted: oklch(0.21 0.002 280);
-  --muted-foreground: oklch(0.68 0 0);
-
-  --accent: oklch(0.21 0.002 280);
-  --accent-foreground: oklch(0.96 0 0);
+  --accent: oklch(0.245 0.04 285);
+  --accent-foreground: oklch(0.96 0.005 280);
 
   --destructive: oklch(0.704 0.191 22.216);
 
-  /* Subtle but visible — Linear-style. */
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.7 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.65 0.21 295);
 
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --chart-1: oklch(0.65 0.21 295);
+  --chart-2: oklch(0.72 0.14 230);
+  --chart-3: oklch(0.78 0.15 195);
+  --chart-4: oklch(0.72 0.19 35);
+  --chart-5: oklch(0.72 0.2 330);
 
-  --sidebar: oklch(0.165 0.002 280);
-  --sidebar-foreground: oklch(0.96 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  /* Brand accent ramp. */
+  --violet: oklch(0.66 0.21 295);
+  --blue: oklch(0.68 0.16 250);
+  --cyan: oklch(0.78 0.13 210);
+  --coral: oklch(0.72 0.18 40);
+  --pink: oklch(0.72 0.2 335);
+  --lime: oklch(0.82 0.17 145);
+
+  --sidebar: oklch(0.185 0.03 280);
+  --sidebar-foreground: oklch(0.96 0.005 280);
+  --sidebar-primary: oklch(0.65 0.21 295);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.21 0.002 280);
-  --sidebar-accent-foreground: oklch(0.96 0 0);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-accent: oklch(0.245 0.04 285);
+  --sidebar-accent-foreground: oklch(0.96 0.005 280);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.65 0.21 295);
+}
+
+/* Light theme — soft warm-white with the same accent ramp. */
+.light,
+html:not(.dark) {
+  --background: oklch(0.985 0.005 280);
+  --foreground: oklch(0.2 0.03 280);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.03 280);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.03 280);
+
+  --primary: oklch(0.55 0.22 295);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.955 0.012 280);
+  --secondary-foreground: oklch(0.25 0.03 280);
+
+  --muted: oklch(0.955 0.01 280);
+  --muted-foreground: oklch(0.5 0.03 280);
+
+  --accent: oklch(0.95 0.02 285);
+  --accent-foreground: oklch(0.25 0.03 280);
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.9 0.02 280);
+  --input: oklch(0.9 0.02 280);
+  --ring: oklch(0.55 0.22 295);
+
+  --violet: oklch(0.55 0.22 295);
+  --blue: oklch(0.58 0.17 250);
+  --cyan: oklch(0.68 0.13 210);
+  --coral: oklch(0.66 0.19 40);
+  --pink: oklch(0.64 0.21 335);
+  --lime: oklch(0.68 0.17 145);
+
+  --chart-1: oklch(0.55 0.22 295);
+  --chart-2: oklch(0.58 0.17 250);
+  --chart-3: oklch(0.68 0.13 210);
+  --chart-4: oklch(0.66 0.19 40);
+  --chart-5: oklch(0.64 0.21 335);
+
+  --sidebar: oklch(0.985 0.005 280);
+  --sidebar-foreground: oklch(0.2 0.03 280);
+  --sidebar-primary: oklch(0.55 0.22 295);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.95 0.02 285);
+  --sidebar-accent-foreground: oklch(0.25 0.03 280);
+  --sidebar-border: oklch(0.9 0.02 280);
+  --sidebar-ring: oklch(0.55 0.22 295);
 }
 
 /* ============================================================
-   Base layer — typography, focus states, selection, scrollbar.
+   Keyframes
+   ============================================================ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes aurora {
+  0% { transform: translate(-8%, -4%) rotate(0deg) scale(1); }
+  50% { transform: translate(6%, 5%) rotate(8deg) scale(1.12); }
+  100% { transform: translate(-4%, 8%) rotate(-6deg) scale(1.05); }
+}
+
+@keyframes blob {
+  0% { border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%; }
+  50% { border-radius: 45% 55% 40% 60% / 50% 60% 40% 55%; }
+  100% { border-radius: 55% 45% 60% 40% / 45% 55% 50% 50%; }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes wordOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-70%);
+  }
+}
+
+/* ============================================================
+   Base layer
    ============================================================ */
 
 @layer base {
@@ -159,8 +262,7 @@
 
   html {
     scroll-behavior: smooth;
-    /* Offset anchor jumps so they don't sit under the sticky header. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -172,18 +274,15 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Visible, accessible focus state for keyboard users. */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
 
-  /* Selection — soft, on-brand. */
   ::selection {
-    background: oklch(1 0 0 / 15%);
+    background: oklch(0.65 0.21 295 / 30%);
     color: inherit;
   }
 
-  /* Subtle custom scrollbar — dark-first. */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -192,18 +291,17 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: oklch(1 0 0 / 10%);
+    background: oklch(0.65 0.15 295 / 35%);
     border-radius: 9999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: oklch(1 0 0 / 20%);
+    background: oklch(0.65 0.15 295 / 55%);
     background-clip: padding-box;
     border: 2px solid transparent;
   }
 
-  /* Headings — tight tracking, balanced wrapping. */
   h1, h2, h3, h4 {
     text-wrap: balance;
     letter-spacing: -0.02em;
@@ -215,11 +313,10 @@
 }
 
 /* ============================================================
-   Utilities — fluid type scale, container, surface helpers.
+   Utilities — fluid type, container, surfaces, color helpers.
    ============================================================ */
 
 @layer utilities {
-  /* Fluid type scale — single source of truth for rhythm. */
   .text-fluid-sm {
     font-size: clamp(0.875rem, 0.83rem + 0.2vw, 0.95rem);
     line-height: 1.55;
@@ -248,12 +345,11 @@
     letter-spacing: -0.04em;
   }
 
-  /* Container — used by every section. */
   .container-page {
     width: 100%;
-    max-width: 80rem; /* 1280px — handles ultra-wide gracefully. */
+    max-width: 80rem;
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: 1.25rem;
   }
   @media (min-width: 768px) {
     .container-page { padding-inline: 2rem; }
@@ -262,7 +358,7 @@
     .container-page { padding-inline: 2.5rem; }
   }
 
-  /* Surface helpers — replace the old `p-6 border border-[#30363d] rounded-xl bg-[#161b22]`. */
+  /* Surfaces */
   .surface {
     @apply rounded-xl border border-border bg-card;
   }
@@ -270,21 +366,122 @@
     @apply transition-colors hover:border-border/80 hover:bg-accent/40;
   }
 
-  /* Mono label — for eyebrows, technical labels, slugs. */
+  /* Glass — used sparingly on nav, badges and hero card. */
+  .glass {
+    background: color-mix(in oklab, var(--card) 72%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+  }
+
   .label-mono {
     @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
   }
 
-  /* Subtle gradient text used sparingly on hero headline. */
-  .text-gradient-subtle {
+  /* Animated gradient text — for hero + section highlights. */
+  .text-gradient {
     background: linear-gradient(
-      to bottom,
-      oklch(1 0 0 / 95%),
-      oklch(0.78 0 0)
+      100deg,
+      var(--violet),
+      var(--pink),
+      var(--cyan),
+      var(--violet)
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradient-x 8s ease infinite;
+  }
+
+  /* Static two-stop gradient text (subtle). */
+  .text-gradient-soft {
+    background: linear-gradient(
+      to bottom right,
+      var(--violet),
+      var(--cyan)
     );
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Gradient border card — border drawn with a conic/linear gradient. */
+  .gradient-border {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(140deg, var(--violet), var(--pink) 45%, var(--cyan) 90%) border-box;
+  }
+
+  /* Interactive button — primary CTA with moving gradient. */
+  .btn-gradient {
+    background: linear-gradient(100deg, var(--violet), var(--pink), var(--violet));
+    background-size: 200% 100%;
+    color: oklch(0.985 0 0);
+    transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 24px -8px oklch(0.65 0.21 295 / 55%);
+  }
+  .btn-gradient:hover {
+    background-position: 100% 50%;
+    box-shadow: 0 10px 32px -8px oklch(0.65 0.21 295 / 70%);
+  }
+  .btn-gradient:active {
+    transform: scale(0.98);
+  }
+
+  /* Section accent — set `--sec` inline per section/card. */
+  .accent-text { color: var(--sec, var(--violet)); }
+  .accent-bg { background-color: var(--sec, var(--violet)); }
+  .accent-soft {
+    background-color: color-mix(in oklab, var(--sec, var(--violet)) 14%, transparent);
+  }
+  .accent-border {
+    border-color: color-mix(in oklab, var(--sec, var(--violet)) 45%, transparent);
+  }
+  .accent-glow {
+    box-shadow: 0 8px 28px -10px color-mix(in oklab, var(--sec, var(--violet)) 55%, transparent);
+  }
+
+  /* Aurora blobs — decorative, pointer-events-none layers. */
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    opacity: 0.5;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Dotted grid backdrop. */
+  .dot-grid {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 26px 26px;
+  }
+
+  /* Skeleton shimmer. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--muted);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--foreground) 8%, transparent),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
   }
 }
 

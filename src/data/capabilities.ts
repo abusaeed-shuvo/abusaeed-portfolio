@@ -1,50 +1,56 @@
 import type { Capability } from "@/types";
 
 /**
- * Engineering capabilities — what I do, not what I "offer".
- * Written in engineering language, not sales language.
+ * What I Build — the kinds of products I ship.
+ * Written in plain language, backed by the live projects in this portfolio.
  */
 export const CAPABILITIES: Capability[] = [
   {
-    title: "AI Systems & Agents",
+    title: "Websites & Landing Pages",
     description:
-      "Design and ship multi-agent systems with typed contracts, durable execution, and local-first inference. RAG pipelines with hybrid retrieval and auditable citations.",
-    icon: "BrainCircuit",
-    examples: ["Agent orchestration", "MCP tool layer", "RAG pipelines", "Local LLMs"],
+      "Fast, responsive marketing sites and landing pages designed around the brand — like the storefronts and product pages I ship end-to-end.",
+    icon: "Globe",
+    examples: ["Business websites", "Product pages", "Content-managed sites"],
+    color: "oklch(0.66 0.21 295)",
   },
   {
-    title: "Backend Engineering",
+    title: "Ecommerce Platforms",
     description:
-      "Design APIs and services for correctness and scale. Event-sourced lifecycles, idempotent webhooks, row-level locking for concurrency integrity.",
-    icon: "Server",
-    examples: ["REST APIs", "Authentication", "Prisma + PostgreSQL", "Event sourcing"],
-  },
-  {
-    title: "Full-stack Applications",
-    description:
-      "Type-safe, accessible, production-grade Next.js applications. Strong typing end-to-end, semantic HTML, keyboard navigation, and optimized LCP.",
-    icon: "Code2",
-    examples: ["Next.js 16", "TypeScript strict", "shadcn/ui", "Framer Motion"],
-  },
-  {
-    title: "Automation & Integration",
-    description:
-      "Durable workflow engines connecting crawlers, AI classifiers, and external APIs. Checkpointed execution, dead-letter queues, and replayable runs.",
-    icon: "Workflow",
-    examples: ["Workflow engines", "Web crawlers", "FFmpeg", "3rd-party API integration"],
-  },
-  {
-    title: "E-commerce Infrastructure",
-    description:
-      "Production e-commerce backends with payment integrity, inventory locking, and AI-assisted product discovery. Designed for auditability and replay.",
+      "Full online stores: catalogs, categories, carts, checkout, and ordering — proven by three live shops covering retail, digital goods, and multi-category marketplaces.",
     icon: "ShoppingCart",
-    examples: ["Stripe payments", "Inventory locking", "AI search", "Order lifecycle"],
+    examples: ["Product catalogs", "Cart & checkout", "Order tracking"],
+    color: "oklch(0.72 0.19 40)",
   },
   {
-    title: "Developer Tooling",
+    title: "Digital Product Stores",
     description:
-      "CLIs and IDE integrations for local-first AI development — prompt testing, context management, and unified model switching.",
-    icon: "Terminal",
-    examples: ["CLI suites", "Prompt testing", "Model switchers", "Tauri apps"],
+      "Stores built around instant delivery — game top-ups, gift cards, subscriptions, and recharge services with purchase flows made for digital goods.",
+    icon: "Zap",
+    examples: ["Gaming top-ups", "Gift cards", "Subscriptions"],
+    color: "oklch(0.68 0.16 250)",
+  },
+  {
+    title: "Web Applications",
+    description:
+      "Interactive web apps with real functionality — dashboards, booking systems, and tools that do a job, not just display content.",
+    icon: "AppWindow",
+    examples: ["Dashboards", "Booking systems", "Internal tools"],
+    color: "oklch(0.78 0.13 210)",
+  },
+  {
+    title: "AI-Assisted Builds",
+    description:
+      "Projects accelerated with AI coding agents — I plan the architecture, review every line, debug, and refine until the product works in production.",
+    icon: "Bot",
+    examples: ["Prototyping", "Feature scaffolding", "Refactoring"],
+    color: "oklch(0.72 0.2 335)",
+  },
+  {
+    title: "Integrations & Automation",
+    description:
+      "Connecting products to the services they need — payments, messaging channels like WhatsApp, third-party APIs, and scripted workflows.",
+    icon: "Workflow",
+    examples: ["Payment methods", "API integrations", "Workflow automation"],
+    color: "oklch(0.82 0.17 145)",
   },
 ];

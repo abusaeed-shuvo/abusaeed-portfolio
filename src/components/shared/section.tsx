@@ -5,7 +5,8 @@ import { Eyebrow } from "./eyebrow";
 interface SectionProps {
   id: string;
   eyebrow?: string;
-  title?: string;
+  /** Section heading — accepts JSX for gradient highlights. */
+  title?: ReactNode;
   description?: string;
   children: ReactNode;
   className?: string;

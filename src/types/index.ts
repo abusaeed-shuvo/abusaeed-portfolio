@@ -48,16 +48,11 @@ export interface Project {
 }
 
 export type SkillCategoryKey =
-  | "ai"
   | "frontend"
   | "backend"
-  | "automation"
-  | "infrastructure"
-  | "databases"
-  | "devops"
-  | "languages"
-  | "developer-tools"
-  | "mobile-other";
+  | "ai-assisted"
+  | "tools-deployment"
+  | "other";
 
 export interface SkillCategory {
   key: SkillCategoryKey;
@@ -66,27 +61,9 @@ export interface SkillCategory {
   blurb: string;
   /** Skill names. Display only — NO progress bars. */
   skills: string[];
-}
-
-export interface ExperienceEntry {
-  /** Stable slug. */
-  slug: string;
-  /** Domain label, e.g. "AI Systems", "E-commerce Infrastructure". */
-  domain: string;
-  /** Headline of the impact. */
-  headline: string;
-  /** 1–2 sentences describing what was engineered and the outcome. */
-  impact: string;
-  /** Concrete examples / proof points. */
-  examples: string[];
-  /** Approximate year range. */
-  period: string;
-}
-
-export interface CurrentlyBuildingItem {
-  title: string;
-  description: string;
-  /** Lucide icon name (resolved at render time). */
+  /** CSS color for the category accent. */
+  color: string;
+  /** Lucide icon name for the category. */
   icon: string;
 }
 
@@ -96,6 +73,43 @@ export interface Capability {
   icon: string;
   /** Concrete examples of what this capability covers. */
   examples: string[];
+  /** CSS color for the card accent (oklch/hex). */
+  color: string;
+}
+
+/** A showcase project — the three live ecommerce builds. */
+export interface FeaturedProject {
+  /** Stable slug, used as React key. */
+  slug: string;
+  title: string;
+  /** Bengali/local name if the product has one. */
+  localTitle?: string;
+  /** Category badge line, e.g. "E-commerce | Retail | Bangla Web Experience". */
+  category: string;
+  /** Short, compelling one-liner for the card. */
+  summary: string;
+  /** Longer paragraph describing what the product does. */
+  description: string;
+  /** Verified features — only things that actually exist on the live site. */
+  features: string[];
+  /** Verified tech stack. */
+  technologies: string[];
+  /** Screenshot path under /public. */
+  screenshot: string;
+  /** Alt text for the screenshot. */
+  screenshotAlt: string;
+  /** Second screenshot (optional). */
+  screenshotSecondary?: string;
+  /** Live site URL. */
+  liveUrl: string;
+  /** GitHub repo URL — only if a public repo actually exists. */
+  githubUrl?: string;
+  /** Accent color for the card identity. */
+  color: string;
+  /** Gradient stops for the card's decorative background. */
+  gradient: [string, string];
+  /** True when AI-assisted tooling was part of the build workflow. */
+  aiAssisted: boolean;
 }
 
 export interface SocialLink {
@@ -109,25 +123,4 @@ export interface SocialLink {
 export interface NavItem {
   label: string;
   href: string;
-}
-
-export interface GitHubRepo {
-  name: string;
-  description: string | null;
-  url: string;
-  stars: number;
-  language: string | null;
-  updatedAt: string;
-}
-
-export interface GitHubStats {
-  totalStars: number;
-  totalPublicRepos: number;
-  topLanguages: { language: string; count: number }[];
-  pinnedRepos: GitHubRepo[];
-  recentRepos: GitHubRepo[];
-  /** True when the data came from a fallback rather than the live API. */
-  isFallback: boolean;
-  /** ISO timestamp of the last successful fetch. */
-  fetchedAt: string | null;
 }

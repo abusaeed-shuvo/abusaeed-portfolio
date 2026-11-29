@@ -1,34 +1,33 @@
 import { Hero } from "@/components/sections/hero";
-import { CurrentlyBuilding } from "@/components/sections/currently-building";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { AiWorkflow } from "@/components/sections/ai-workflow";
 import { Capabilities } from "@/components/sections/capabilities";
-import { SelectedWork } from "@/components/sections/selected-work";
-import { EngineeringExperience } from "@/components/sections/engineering-experience";
 import { Skills } from "@/components/sections/skills";
-import { GithubStats } from "@/components/sections/github-stats";
-import { Writing } from "@/components/sections/writing";
+import { About } from "@/components/sections/about";
+import { OtherProjects } from "@/components/sections/other-projects";
 import { Contact } from "@/components/sections/contact";
 
 /**
  * Single-page composition.
  *
- * Sections are declared in order — to reorder, just rearrange the JSX below.
- * Each section is self-contained: it pulls its own data, renders its own header,
- * and respects the shared Section primitive for consistent rhythm.
+ * Section order follows the strongest narrative: who I am in one line
+ * (hero), proof (live featured projects), process (AI-assisted workflow),
+ * breadth (what I build, skills), personality (about), history (other
+ * projects), and the ask (contact).
  *
- * The page is a Server Component. Client-side interactivity (tabs, dialogs,
- * reveals, theme toggle) is scoped inside the sections that need it.
+ * The page is a mix of Server and Client Components — interactivity is
+ * scoped inside the sections that need it.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <CurrentlyBuilding />
+      <FeaturedProjects />
+      <AiWorkflow />
       <Capabilities />
-      <SelectedWork />
-      <EngineeringExperience />
       <Skills />
-      <GithubStats />
-      <Writing />
+      <About />
+      <OtherProjects />
       <Contact />
     </>
   );

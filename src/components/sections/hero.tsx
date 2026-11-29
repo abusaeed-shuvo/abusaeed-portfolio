@@ -1,113 +1,249 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Terminal } from "lucide-react";
-import { Reveal } from "@/components/shared/reveal";
+import { ArrowRight, Sparkles, ShoppingBag, Bot, Globe, ChevronDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { SITE } from "@/constants/site";
+import { AuroraBackground } from "@/components/shared/aurora-background";
+import { cn } from "@/lib/utils";
+
+const ROTATING_WORDS = [
+  "websites",
+  "online stores",
+  "web apps",
+  "real products",
+];
+
+const BADGES = [
+  { icon: ShoppingBag, label: "E-commerce", color: "oklch(0.72 0.19 40)" },
+  { icon: Globe, label: "Full-Stack Web", color: "oklch(0.66 0.21 295)" },
+  { icon: Bot, label: "AI-Assisted", color: "oklch(0.78 0.13 210)" },
+];
+
+const TERMINAL_LINES = [
+  [
+    { text: "$ ", cls: "text-muted-foreground" },
+    { text: "new idea", cls: "text-foreground" },
+  ],
+  [
+    { text: "→ plan ", cls: "text-violet" },
+    { text: "features · architecture · components", cls: "text-muted-foreground" },
+  ],
+  [
+    { text: "→ build ", cls: "text-cyan" },
+    { text: "full-stack + AI-assisted implementation", cls: "text-muted-foreground" },
+  ],
+  [
+    { text: "→ review ", cls: "text-coral" },
+    { text: "test · debug · refine", cls: "text-muted-foreground" },
+  ],
+  [
+    { text: "→ deploy ", cls: "text-lime" },
+    { text: "shipped to production ✓", cls: "text-lime" },
+  ],
+];
+
+/** Rotating word — swaps with a CSS slide, respects reduced motion. */
+function RotatingWord() {
+  const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = setInterval(
+      () => setIndex((i) => (i + 1) % ROTATING_WORDS.length),
+      2400,
+    );
+    return () => clearInterval(id);
+  }, [reduced]);
+
+  const word = reduced ? "real products" : ROTATING_WORDS[index];
+
+  return (
+    <span
+      className="text-gradient block animate-[wordIn_0.45s_ease]"
+      key={word}
+    >
+      {word}
+    </span>
+  );
+}
 
 /**
- * Hero — first impression.
- *
- * Design notes:
- *  - No flashy glow effect (the old `bg-blue-500/10 blur-3xl` is gone).
- *  - Subtle terminal motif in the corner — supports the "I engineer systems" message.
- *  - CTAs: "View work" (primary) + "Get in touch" (secondary).
- *  - No Fiverr button — signals senior engineering, not commodity freelancing.
+ * Hero — animated, colorful first impression.
+ * Aurora gradient background, floating specialty badges, rotating
+ * headline word, CTAs, and a "idea → product" terminal motif.
  */
 export function Hero() {
+  const reduced = useReducedMotion();
+
   return (
-    <section id="hero" className="relative scroll-mt-24 overflow-hidden pt-20 md:pt-32">
-      {/* Subtle background grid — barely visible, supports the technical feel. */}
+    <section
+      id="hero"
+      className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-24"
+    >
+      <AuroraBackground />
+
+      {/* Subtle dot grid overlay */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.025]"
+        className="dot-grid pointer-events-none absolute inset-0 -z-10 opacity-40"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          maskImage: "radial-gradient(ellipse 80% 50% at 50% 0%, black, transparent)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 50% at 50% 0%, black, transparent)",
+          maskImage: "radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent)",
         }}
         aria-hidden="true"
       />
 
       <div className="container-page">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           {/* Availability badge */}
-          <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
-              <span
-                className="relative flex h-1.5 w-1.5"
-                aria-hidden="true"
-              >
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              </span>
-              Available for engineering work
-            </div>
-          </Reveal>
+          <div
+            className={cn(
+              "glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-muted-foreground",
+              !reduced && "animate-float-slow",
+            )}
+          >
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+            </span>
+            Available for new projects
+          </div>
 
           {/* Headline */}
-          <Reveal delay={0.05}>
-            <h1 className="mt-6 text-fluid-3xl font-semibold tracking-tight">
-              <span className="text-gradient-subtle">{SITE.name}.</span>
-              <br />
-              I engineer software, AI agents, and automation systems.
-            </h1>
-          </Reveal>
+          <motion.h1
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 text-fluid-3xl font-bold tracking-tight"
+          >
+            I turn ideas into <RotatingWord />
+          </motion.h1>
+
+          {/* Role line */}
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 text-fluid-lg font-medium text-foreground/85"
+          >
+            {SITE.fullName} — {SITE.role}
+          </motion.p>
 
           {/* Subtext */}
-          <Reveal delay={0.1}>
-            <p className="mt-6 max-w-2xl text-fluid-base text-muted-foreground">
-              I build production-grade systems — multi-agent runtimes, RAG pipelines,
-              e-commerce infrastructure, and developer tooling. Local-first where it
-              matters, type-safe end-to-end, designed for the long haul.
-            </p>
-          </Reveal>
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 max-w-2xl text-fluid-base text-muted-foreground"
+          >
+            I build modern websites, ecommerce platforms, and digital experiences
+            using full-stack development and AI-assisted workflows — moving from
+            ideas to functional, deployed products faster.
+          </motion.p>
+
+          {/* Specialty badges */}
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 flex flex-wrap gap-2.5"
+          >
+            {BADGES.map(({ icon: Icon, label, color }, idx) => (
+              <span
+                key={label}
+                className={cn(
+                  "glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium",
+                  !reduced && idx % 2 === 0 && "animate-float",
+                )}
+                style={{
+                  boxShadow: `0 6px 20px -8px ${color}`,
+                }}
+              >
+                <Icon className="h-3.5 w-3.5" style={{ color }} aria-hidden="true" />
+                {label}
+              </span>
+            ))}
+          </motion.div>
 
           {/* CTAs */}
-          <Reveal delay={0.15}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                View work
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                Get in touch
-              </Link>
-            </div>
-          </Reveal>
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <Link
+              href="#work"
+              className="btn-gradient group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              Explore My Projects
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <Link
+              href="#contact"
+              className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Sparkles className="h-4 w-4 text-violet" aria-hidden="true" />
+              Let&apos;s Work Together
+            </Link>
+          </motion.div>
 
-          {/* Terminal motif */}
-          <Reveal delay={0.2}>
-            <div className="mt-16 max-w-xl">
-              <div className="surface overflow-hidden">
-                <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" aria-hidden="true" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" aria-hidden="true" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" aria-hidden="true" />
-                  <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                    <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                    ~ portfolio
-                  </span>
-                </div>
-                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-muted-foreground">
-                  <code>
-                    <span className="text-foreground/80">const</span> engineer = {"{"}
-                    {"\n"}  role: <span className="text-foreground/80">"{SITE.role}"</span>,
-                    {"\n"}  focus: [<span className="text-foreground/80">"ai-agents"</span>, <span className="text-foreground/80">"automation"</span>, <span className="text-foreground/80">"full-stack"</span>],
-                    {"\n"}  stack: [<span className="text-foreground/80">"next.js"</span>, <span className="text-foreground/80">"python"</span>, <span className="text-foreground/80">"prisma"</span>, <span className="text-foreground/80">"ollama"</span>],
-                    {"\n"}  status: <span className="text-emerald-500">"shipping"</span>,
-                    {"\n"}
-                    {"}"}
-                  </code>
-                </pre>
+          {/* Idea → product terminal */}
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-14 max-w-xl"
+          >
+            <div className="gradient-border overflow-hidden shadow-xl shadow-violet/10">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
+                <span className="h-3 w-3 rounded-full bg-coral/80" aria-hidden="true" />
+                <span className="h-3 w-3 rounded-full bg-lime/60" aria-hidden="true" />
+                <span className="h-3 w-3 rounded-full bg-violet/70" aria-hidden="true" />
+                <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                  <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+                  idea → product
+                </span>
               </div>
+              <pre className="overflow-x-auto p-4 font-mono text-xs leading-loose sm:text-sm">
+                <code>
+                  {TERMINAL_LINES.map((line, i) => (
+                    <span key={i} className="block">
+                      {line.map(({ text, cls }, j) => (
+                        <span key={j} className={cls}>
+                          {text}
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                  <span className="inline-block h-3.5 w-2 animate-blink bg-violet align-middle" aria-hidden="true" />
+                </code>
+              </pre>
             </div>
-          </Reveal>
+          </motion.div>
+
+          {/* Scroll hint */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 0.6 }}
+            className="mt-12 flex justify-center"
+          >
+            <Link
+              href="#work"
+              aria-label="Scroll to featured projects"
+              className="flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em]">scroll</span>
+              <ChevronDown
+                className={cn("h-4 w-4", !reduced && "animate-bounce")}
+                aria-hidden="true"
+              />
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
