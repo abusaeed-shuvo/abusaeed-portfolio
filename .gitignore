@@ -55,3 +55,7 @@ server.log
 download/
 .zscripts
 _update
+
+# Prisma engine binaries
+**/prisma/**/*.so.node
+**/prisma/**/*.node

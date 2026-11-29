@@ -1,2 +1,0 @@
-# Keeps db/ tracked so Prisma's DATABASE_URL (file:../db/custom.db) resolves.
-# Database files (*.db, *.db-journal, *.db-wal, *.db-shm) are git-ignored.
